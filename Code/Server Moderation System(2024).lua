@@ -1,4 +1,4 @@
-
+-- Showcase - https://youtu.be/ZTqOr5eDvis
 MsgService:SubscribeAsync("AcrossBan", function(Ban)
 	if game.Players:FindFirstChild(Ban.Data) then
 		game.Players:FindFirstChild(Ban.Data):Kick("Вы были забанены. Узнать причину можно связавшись с itsmylifes(дискорд).")
@@ -96,3 +96,4 @@ game.ReplicatedStorage.AdminSystem.Kick.OnServerEvent:Connect(function(plr,KickN
 	end
 
 end)
+
