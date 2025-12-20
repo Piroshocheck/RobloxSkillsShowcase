@@ -1,3 +1,4 @@
+-- Show case - https://youtu.be/9ZY_2D1Cv_U
 local DS = game:GetService("DataStoreService")
 local RS = game:GetService("ReplicatedStorage")
 local HTTP = game:GetService("HttpService")
@@ -70,7 +71,7 @@ function UnequipAccessory(player:Player,accesoryName)
 		if table.find(accesories[player.UserId]["Equiped"], accesoryName) then			
 			buffModule:RemoveBuff(player,accesoryName)
 		else
-			warn("В базе данных такого аксессуара нету.",accesoryName)
+			warn("Г‚ ГЎГ Г§ГҐ Г¤Г Г­Г­Г»Гµ ГІГ ГЄГ®ГЈГ® Г ГЄГ±ГҐГ±Г±ГіГ Г°Г  Г­ГҐГІГі.",accesoryName)
 		end
 
 	end
@@ -99,4 +100,5 @@ function AddAccessory(child)
 end
 
 accessoryDetector.ChildAdded:Connect(AddAccessory)
+
 event.OnServerInvoke = AccesoryFunction
