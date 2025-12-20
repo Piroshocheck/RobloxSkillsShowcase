@@ -1,3 +1,4 @@
+-- In WIP. Nowadys i work on Point Of Interes generation Showcase - https://youtu.be/xy22NIGBTl4
 local Players = game:GetService("Players")  
 local RS = game:GetService("ReplicatedStorage")
 local gameConfig = require(script.Parent.Config)
@@ -290,3 +291,4 @@ while true do  -- бесконечный цикл отрисовки мира
 	end
 	task.wait(1)
 end
+
