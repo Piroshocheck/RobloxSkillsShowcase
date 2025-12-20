@@ -1,3 +1,4 @@
+-- CODE SHOWCASE - https://youtu.be/cUI1MdTYJWE
 local RS = game:GetService("ReplicatedStorage")
 local remotes = RS:WaitForChild('Remotes')
 local event = remotes:WaitForChild("Build")
@@ -36,3 +37,4 @@ event.OnServerInvoke = function(player:Player,buildingName,BuildingCframe)
 	warn('222')
 	Build(player,buildingName,BuildingCframe)
 end
+
