@@ -1,3 +1,4 @@
+-- showcase - https://youtu.be/9ZY_2D1Cv_U
 local RS = game:GetService("ReplicatedStorage")
 local module = {}
 
@@ -8,7 +9,7 @@ function module:AddBuff(player:Player,assetName)
 		local clone = asset:Clone()
 		clone.Parent = workspace:WaitForChild(player.Name)
 	else
-		warn("Система не нашла такого аксессуара.")
+		warn("Г‘ГЁГ±ГІГҐГ¬Г  Г­ГҐ Г­Г ГёГ«Г  ГІГ ГЄГ®ГЈГ® Г ГЄГ±ГҐГ±Г±ГіГ Г°Г .")
 		return
 	end
 	local buff = asset:GetAttribute("Buff")
@@ -119,3 +120,4 @@ function module:RemoveBuff(player:Player,assetName)
 end
 
 return module
+
