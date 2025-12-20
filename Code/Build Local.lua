@@ -1,3 +1,4 @@
+-- CODE SHOWCASE - https://youtu.be/cUI1MdTYJWE
 local TS = game:GetService("TweenService")
 local RS = game:GetService("ReplicatedStorage")
 local remotes = RS:WaitForChild('Remotes')
@@ -65,3 +66,4 @@ function Create(modelName)
 end
 
 blueprintEvent.OnClientEvent:Connect(Create)
+
