@@ -1,3 +1,4 @@
+-- CODE SHOWCASE - https://youtu.be/02Y8eayRsIQ
 local AS = game:GetService("BadgeService") -- Инициализация сервиса выдачи достижений
 local RS = game:GetService("ReplicatedStorage")
 local  updateEvent = game.ReplicatedStorage.UpdateBadgeList
@@ -117,3 +118,4 @@ end
 
 
 return module
+
