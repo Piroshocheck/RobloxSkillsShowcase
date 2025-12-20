@@ -1,39 +1,25 @@
 
 --[[
 		|||||||||||||||||||||||| CMS LEGEND ALPHA ||||||||||||||||||||||||
-		Перед использованием ознакомьтесь как с этой подсказкой так и с топиком
-		
-		CMS LEGEND - это ультра доступная и кастомизированная ультилита команд, которая помогает облегчить
-		повседневные проблемы путем чата и команд внутри него.
-		Сам CMS LEGEND сейчас настроен на режим администрирования. Т.е. здесь есть команды мьюта, бана, разбана,
-		размута.
-		Но никто вам не запрещает кастомизировать CMS LEGEND и делать нужные вам команды!
-		Это пока раняя вермия CMS LEGEND которая ищет фидбек. Если есть что предложить - смело пишите в топик!
-		
-		Как разархивировать?
-		- Этот скрипт поместить в ServerScriptService
-		- Скрипты AdminLevels и AdminCommands оставить в нем же
-		- RemoteEvent ChatDisplay переместить в RS
-		- Папку Commands переместить в TextChatService
-		
-		Настройка завершена!
-		Приятного пользования!
+Sorry about that comments. This is cause by IS0-8859-1 that github is not support.
+Showcase on devforum - https://devforum.roblox.com/t/cms-legend-%D1%87%D0%B0%D1%82-%D0%B0%D0%B4%D0%BC%D0%B8%D0%BD-%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B-%D0%B1%D0%B5%D0%B7-%D0%B7%D0%B0%D0%BC%D0%B0%D1%80%D0%BE%D1%87%D0%B5%D0%BA/4166327
+
 
 
 ]]
 
-local Players = game:GetService('Players') -- Сервис игроков
-local RS = game:GetService('ReplicatedStorage') -- Служба хранения
-local sendRemote = RS:WaitForChild('ChatDisplay') -- Ремоут сообщений в чате игроков
-local TCS = game:GetService('TextChatService') -- 	Сервис чата
-local PS = require(script.ProfileStore) -- База данных
-local admLevels = require(script.AdminLevels) -- Админ уровни и команды достпуные им
-local admCommands = require(script.AdminCommands) -- Админ команды
+local Players = game:GetService('Players') -- Г‘ГҐГ°ГўГЁГ± ГЁГЈГ°Г®ГЄГ®Гў
+local RS = game:GetService('ReplicatedStorage') -- Г‘Г«ГіГ¦ГЎГ  ГµГ°Г Г­ГҐГ­ГЁГї
+local sendRemote = RS:WaitForChild('ChatDisplay') -- ГђГҐГ¬Г®ГіГІ Г±Г®Г®ГЎГ№ГҐГ­ГЁГ© Гў Г·Г ГІГҐ ГЁГЈГ°Г®ГЄГ®Гў
+local TCS = game:GetService('TextChatService') -- 	Г‘ГҐГ°ГўГЁГ± Г·Г ГІГ 
+local PS = require(script.ProfileStore) -- ГЃГ Г§Г  Г¤Г Г­Г­Г»Гµ
+local admLevels = require(script.AdminLevels) -- ГЂГ¤Г¬ГЁГ­ ГіГ°Г®ГўГ­ГЁ ГЁ ГЄГ®Г¬Г Г­Г¤Г» Г¤Г®Г±ГІГЇГіГ­Г»ГҐ ГЁГ¬
+local admCommands = require(script.AdminCommands) -- ГЂГ¤Г¬ГЁГ­ ГЄГ®Г¬Г Г­Г¤Г»
 
--- Шаблон соохраняемых данных об игроке
+-- ГГ ГЎГ«Г®Г­ Г±Г®Г®ГµГ°Г Г­ГїГҐГ¬Г»Гµ Г¤Г Г­Г­Г»Гµ Г®ГЎ ГЁГЈГ°Г®ГЄГҐ
 local teamplate = {
-	IsMuted = 0, -- Оставшееся время заглушки
-	AdminLevel = 0, -- Админ уровень
+	IsMuted = 0, -- ГЋГ±ГІГ ГўГёГҐГҐГ±Гї ГўГ°ГҐГ¬Гї Г§Г ГЈГ«ГіГёГЄГЁ
+	AdminLevel = 0, -- ГЂГ¤Г¬ГЁГ­ ГіГ°Г®ГўГҐГ­Гј
 }
 
 
@@ -42,7 +28,7 @@ local id
 local PlayerStore = PS.New("ModerationStore", teamplate)
 local Profiles: {[player]: typeof(PlayerStore:StartSessionAsync())} = {}
 
--- Загрузка и натсройка игрока когда он заходит
+-- Г‡Г ГЈГ°ГіГ§ГЄГ  ГЁ Г­Г ГІГ±Г°Г®Г©ГЄГ  ГЁГЈГ°Г®ГЄГ  ГЄГ®ГЈГ¤Г  Г®Г­ Г§Г ГµГ®Г¤ГЁГІ
 function PlayerAdded(player)
 	local profile = PlayerStore:StartSessionAsync(`{player.UserId}`, {
 		Cancel = function()
@@ -56,7 +42,7 @@ function PlayerAdded(player)
 
 		profile.OnSessionEnd:Connect(function()
 			Profiles[player] = nil
-			player:Kick(`Ошибка загрузки базы данных. Пожалуйста, перезайдите`)
+			player:Kick(`ГЋГёГЁГЎГЄГ  Г§Г ГЈГ°ГіГ§ГЄГЁ ГЎГ Г§Г» Г¤Г Г­Г­Г»Гµ. ГЏГ®Г¦Г Г«ГіГ©Г±ГІГ , ГЇГҐГ°ГҐГ§Г Г©Г¤ГЁГІГҐ`)
 		end)
 
 		if player.Parent == Players then
@@ -66,9 +52,9 @@ function PlayerAdded(player)
 		end
 
 	else
-		player:Kick(`Ошибка загрузки базы данных. Пожалуйста, перезайдите.`)
+		player:Kick(`ГЋГёГЁГЎГЄГ  Г§Г ГЈГ°ГіГ§ГЄГЁ ГЎГ Г§Г» Г¤Г Г­Г­Г»Гµ. ГЏГ®Г¦Г Г«ГіГ©Г±ГІГ , ГЇГҐГ°ГҐГ§Г Г©Г¤ГЁГІГҐ.`)
 	end
--- Выдача игроку айди при заходе
+-- Г‚Г»Г¤Г Г·Г  ГЁГЈГ°Г®ГЄГі Г Г©Г¤ГЁ ГЇГ°ГЁ Г§Г ГµГ®Г¤ГҐ
 	repeat
 		id = math.random(Players.MaxPlayers)
 		for i,v in Players:GetChildren() do
@@ -80,32 +66,32 @@ function PlayerAdded(player)
 		end
 	until id ~= nil
 
-	--Настройка значений
+	--ГЌГ Г±ГІГ°Г®Г©ГЄГ  Г§Г­Г Г·ГҐГ­ГЁГ©
 	
-	--Папка, в которой хранится информация о игроке. Его айди, админ уровень и статус заглушки
+	--ГЏГ ГЇГЄГ , Гў ГЄГ®ГІГ®Г°Г®Г© ГµГ°Г Г­ГЁГІГ±Гї ГЁГ­ГґГ®Г°Г¬Г Г¶ГЁГї Г® ГЁГЈГ°Г®ГЄГҐ. Г…ГЈГ® Г Г©Г¤ГЁ, Г Г¤Г¬ГЁГ­ ГіГ°Г®ГўГҐГ­Гј ГЁ Г±ГІГ ГІГіГ± Г§Г ГЈГ«ГіГёГЄГЁ
 	local statFolder = Instance.new('Folder')
 	statFolder.Name = 'CMSPlayerStat'
 	statFolder.Parent = player
 	
-	--Индификатор игрока
+	--Г€Г­Г¤ГЁГґГЁГЄГ ГІГ®Г° ГЁГЈГ°Г®ГЄГ 
 	local idValue = Instance.new('IntValue')
 	idValue.Name = 'ID'
 	idValue.Value = id
 	idValue.Parent = statFolder
 	
-	--Статус заглушки игрока.
+	--Г‘ГІГ ГІГіГ± Г§Г ГЈГ«ГіГёГЄГЁ ГЁГЈГ°Г®ГЄГ .
 	local isMuted = Instance.new('IntValue')
 	isMuted.Name = 'IsMuted'
 	isMuted.Value = profile.Data.IsMuted or 0
 	isMuted.Parent = statFolder
 	
-	--Админ уровень игрока
+	--ГЂГ¤Г¬ГЁГ­ ГіГ°Г®ГўГҐГ­Гј ГЁГЈГ°Г®ГЄГ 
 	local admLevel = Instance.new('IntValue')
 	admLevel.Name = 'AdminLevel'
 	admLevel.Value = profile.Data.AdminLevel
 	admLevel.Parent = statFolder
 	
-	-- Запуск  оставшегося времени заглушки
+	-- Г‡Г ГЇГіГ±ГЄ  Г®Г±ГІГ ГўГёГҐГЈГ®Г±Гї ГўГ°ГҐГ¬ГҐГ­ГЁ Г§Г ГЈГ«ГіГёГЄГЁ
 	while isMuted.Value > 0 do
 		wait(1)
 		isMuted.Value -= 1
@@ -122,7 +108,7 @@ end
 
 
 
--- Функция запуска команды
+-- Г”ГіГ­ГЄГ¶ГЁГї Г§Г ГЇГіГ±ГЄГ  ГЄГ®Г¬Г Г­Г¤Г»
 function Command(textSource:TextSource,fullCommand:string)
 	local commandTable = fullCommand:split(' ')
 	local player = 	Players:GetPlayerByUserId(textSource.UserId)
@@ -139,7 +125,7 @@ end
 
 
 
--- Подключение функции выше к каждой команде в TCS
+-- ГЏГ®Г¤ГЄГ«ГѕГ·ГҐГ­ГЁГҐ ГґГіГ­ГЄГ¶ГЁГЁ ГўГ»ГёГҐ ГЄ ГЄГ Г¦Г¤Г®Г© ГЄГ®Г¬Г Г­Г¤ГҐ Гў TCS
 for i,v in TCS:FindFirstChild('Commands'):GetChildren() do
 	if v:IsA('TextChatCommand') then
 		v.Triggered:Connect(function(origin,unfiltered)
@@ -150,7 +136,7 @@ for i,v in TCS:FindFirstChild('Commands'):GetChildren() do
 	end
 end
 
--- Как только появляется TextSoutce игрока, мутим его если на игроке есть заглушка
+-- ГЉГ ГЄ ГІГ®Г«ГјГЄГ® ГЇГ®ГїГўГ«ГїГҐГІГ±Гї TextSoutce ГЁГЈГ°Г®ГЄГ , Г¬ГіГІГЁГ¬ ГҐГЈГ® ГҐГ±Г«ГЁ Г­Г  ГЁГЈГ°Г®ГЄГҐ ГҐГ±ГІГј Г§Г ГЈГ«ГіГёГЄГ 
 TCS.DescendantAdded:Connect(function(child)
 	if child:IsA("TextSource") then
 		if Players:GetPlayerByUserId(child.UserId) then
@@ -165,7 +151,7 @@ TCS.DescendantAdded:Connect(function(child)
 	end
 end)
 
--- Сохраняем данные игрока.
+-- Г‘Г®ГµГ°Г Г­ГїГҐГ¬ Г¤Г Г­Г­Г»ГҐ ГЁГЈГ°Г®ГЄГ .
 Players.PlayerRemoving:Connect(function(player)
 	local profile = Profiles[player]
 	if profile ~= nil then
@@ -178,6 +164,7 @@ Players.PlayerRemoving:Connect(function(player)
 		warn('CMS data saved')
 	end
 end)
--- Подключение функции настройки игрока к вызову о появлении игрока в игре
+-- ГЏГ®Г¤ГЄГ«ГѕГ·ГҐГ­ГЁГҐ ГґГіГ­ГЄГ¶ГЁГЁ Г­Г Г±ГІГ°Г®Г©ГЄГЁ ГЁГЈГ°Г®ГЄГ  ГЄ ГўГ»Г§Г®ГўГі Г® ГЇГ®ГїГўГ«ГҐГ­ГЁГЁ ГЁГЈГ°Г®ГЄГ  Гў ГЁГЈГ°ГҐ
 Players.PlayerAdded:Connect(PlayerAdded)
+
 
