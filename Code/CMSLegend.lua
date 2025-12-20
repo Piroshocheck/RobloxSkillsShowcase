@@ -3,9 +3,6 @@
 		|||||||||||||||||||||||| CMS LEGEND ALPHA ||||||||||||||||||||||||
 Sorry about that comments. This is cause by IS0-8859-1 that github is not support.
 Showcase on devforum - https://devforum.roblox.com/t/cms-legend-%D1%87%D0%B0%D1%82-%D0%B0%D0%B4%D0%BC%D0%B8%D0%BD-%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B-%D0%B1%D0%B5%D0%B7-%D0%B7%D0%B0%D0%BC%D0%B0%D1%80%D0%BE%D1%87%D0%B5%D0%BA/4166327
-
-
-
 ]]
 
 local Players = game:GetService('Players') -- Ñåðâèñ èãðîêîâ
@@ -166,5 +163,6 @@ Players.PlayerRemoving:Connect(function(player)
 end)
 -- Ïîäêëþ÷åíèå ôóíêöèè íàñòðîéêè èãðîêà ê âûçîâó î ïîÿâëåíèè èãðîêà â èãðå
 Players.PlayerAdded:Connect(PlayerAdded)
+
 
 
