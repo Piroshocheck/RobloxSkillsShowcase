@@ -1,3 +1,9 @@
+--[[
+THIS IS OLD CODE. LIKE 2023-2024. I THINK THAT THIS CODE IS LOW SKILL. BUT WHY NOT?
+Showcases
+https://youtu.be/GnChiROjljs
+https://youtu.be/HooWKIueYNY
+]]
 local globalfunctions = require(script.Parent.Parent.ModuleScripts.MainFunctions)
 local CarsInfo = require(game.ServerScriptService.ModuleScripts.CarsInfo)
 local RanksModule = require(game.ServerScriptService.ModuleScripts.CarRanksModule)
@@ -286,3 +292,4 @@ function globalfunctions.FindCarModel(plr:Player,CarName)
 	end
 
 return globalfunctions
+
