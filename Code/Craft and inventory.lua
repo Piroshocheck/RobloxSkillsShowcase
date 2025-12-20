@@ -1,3 +1,4 @@
+-- Showcase - https://youtu.be/cUI1MdTYJWE
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
 local craftTable = require(RS:WaitForChild('CraftReceipts'))
@@ -180,3 +181,4 @@ function module:ChestItem(player:Player,itemName,chest,action)
 end
 
 return module
+
